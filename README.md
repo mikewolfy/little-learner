@@ -118,3 +118,7 @@ CCPS pages list social studies for grades 6 and 7 and Civics & Economics for gra
 ## College Courses (separate from the K-12 curriculum)
 
 `#/college` is a catalog of common college courses, linked from **🎓 College Courses** in the top bar. It is deliberately separate from the grade 3 to 8 curriculum. `data/college.js` holds 10 categories (Mathematics, Statistics, Physics, Chemistry, Biology, Earth & Space, Economics, Business, Computer Science & Engineering, Psychology & Social Science) and 68 courses. Each course has a level (Intro, Intermediate, Advanced), typical year, prerequisites, a summary, what you learn, and where it is used; `js/college.js` and `css/college.css` render the catalog (search, level filter, subject jump links) and the course pages at `#/college/<course-id>`. Every course has an empty `lessons` array: add `{ id, title, summary, href }` entries there to build out in-depth lessons for that course.
+
+### College lessons
+
+Lessons live in `data/lessons-econ.js` and `data/lessons-cs.js` and attach to a course with `add(courseId, [lesson, ...])`. A lesson is `{id, title, summary, minutes, goals, blocks, takeaways, quiz}`; `js/college-lesson.js` renders it at `#/college/<course>/<lesson>`, including interactive widgets (supply and demand, calculators, stack/queue, BST, hash table, Big-O, code tracer) and a scored quiz. Done so far: Microeconomics, Macroeconomics, Intro Programming, Data Structures.

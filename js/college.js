@@ -107,7 +107,7 @@
 
       <h2>Lessons</h2>
       ${lessons.length
-        ? `<div class="grid">${lessons.map((l) => `<a class="card" href="${esc(l.href || "#/college/" + c.id)}"><h3>${esc(l.title)}</h3><p>${esc(l.summary || "")}</p></a>`).join("")}</div>`
+        ? `<div class="grid">${lessons.map((l) => `<a class="card" href="${esc(l.href || "#/college/" + c.id + "/" + l.id)}"><h3>${esc(l.title)}</h3><p>${esc(l.summary || "")}</p></a>`).join("")}</div>`
         : `<div class="card lessons-soon"><div class="big">🛠️</div><h3>Lessons are coming soon</h3><p>This course page is the starting point. In-depth lessons, worked examples, and practice for ${esc(c.title)} will be added here.</p></div>`}
 
       <nav class="course-nav">

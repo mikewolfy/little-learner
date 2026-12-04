@@ -949,6 +949,7 @@
     if (view === "programs") return viewPrograms();
     if (view === "math-roadmap") return viewMathRoadmap();
     if (view === "math") return viewMathTopic(a);
+    if (view === "college" && a && b) return window.CollegeLesson.render({ render, crumbs, esc }, a, b);
     if (view === "college") return window.CollegeView.render({ render, crumbs, esc }, a);
     if (view === "bonus") return viewBonusZone(Number(a));
     if (view === "worksheets") return viewWorksheetList(Number(a));
