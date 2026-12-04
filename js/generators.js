@@ -264,6 +264,47 @@
       return [`${fmt(a)} ÷ ${b} = ?`, choices(ans, [rem ? `${q + 1} R${rem}` : String(q + 1), rem ? `${q - 1} R${rem}` : String(q - 1), `${q + 10}${rem ? ` R${rem}` : ""}`]), 0, `Divide, multiply, subtract, bring down. ${b} × ${q} = ${fmt(b * q)}${rem ? `, and ${rem} is left over` : ""}. Check: ${b} × ${q} + ${rem} = ${fmt(a)}.`];
     },
 
+    // ----- Grade 6: multiplying and dividing with larger numbers and decimals; distributive property -----
+    boxDec6() {
+      const A = r(12, 49), B = r(11, 39);
+      if (A % 10 === 0 || B % 10 === 0) return G.boxDec6();
+      const d = (x) => String(Number((x / 100).toFixed(2)));
+      const a1 = Math.floor(A / 10), a2 = A % 10, b1 = Math.floor(B / 10), b2 = B % 10;
+      const parts = [a1 * b1 * 100, a1 * b2 * 10, a2 * b1 * 10, a2 * b2], p = A * B;
+      const x = A / 10, y = B / 10;
+      return [`Box model for ${x} × ${y}: the boxes are ${d(parts[0])}, ${d(parts[1])}, ${d(parts[2])}, and ${d(parts[3])}. What is ${x} × ${y}?`, choices(d(p), [d(p * 10), d(p / 10), d(p + 10), d(p - 10 > 0 ? p - 10 : p + 20)]), 0, `Add the boxes: ${d(parts[0])} + ${d(parts[1])} + ${d(parts[2])} + ${d(parts[3])} = ${d(p)}. Check the decimal places: ${x} has 1 and ${y} has 1, so the product has 2.`];
+    },
+    stdMult6() {
+      const k = r(0, 1);
+      if (k === 0) { const a = r(123, 987), b = r(12, 89), p = a * b; return [`${fmt(a)} × ${b} = ?`, choices(fmt(p), [fmt(p + 100), fmt(p - 10), fmt(p + 1000), fmt(p - 1000)]), 0, `Rows: ${fmt(a)} × ${b % 10} = ${fmt(a * (b % 10))} and ${fmt(a)} × ${Math.floor(b / 10) * 10} = ${fmt(a * Math.floor(b / 10) * 10)}. Add: ${fmt(p)}. Estimate: about ${fmt(Math.round(a / 100) * 100 * Math.round(b / 10) * 10)}.`]; }
+      const a = r(12, 99) / 10, b = r(12, 49), p = a * b;
+      return [`${a} × ${b} = ?`, choices(dec(p, 1), [dec(p * 10, 1), dec(p / 10, 2), dec(p + 1, 1), dec(p - 1, 1)]), 0, `Multiply ${Math.round(a * 10)} × ${b} = ${Math.round(a * 10) * b}, then place the decimal point: ${a} has 1 decimal place, so ${dec(p, 1)}.`];
+    },
+    longDiv6() {
+      const b = r(12, 48), q = r(100, 399), rem = r(0, b - 1), a = b * q + rem, ans = rem ? `${q} R${rem}` : String(q);
+      return [`${fmt(a)} ÷ ${b} = ?`, choices(ans, [rem ? `${q + 1} R${rem}` : String(q + 1), rem ? `${q - 1} R${rem}` : String(q - 1), `${q + 10}${rem ? ` R${rem}` : ""}`]), 0, `Estimate each digit by rounding the divisor (${b} ≈ ${Math.round(b / 10) * 10}). ${b} × ${q} = ${fmt(b * q)}${rem ? `, with ${rem} left over` : ""}. Check: ${b} × ${q} + ${rem} = ${fmt(a)}.`];
+    },
+    decDiv6() {
+      if (Math.random() < 0.5) {
+        const b = pick([2, 4, 5, 8]), n = r(10, 300);
+        if (n % b === 0) return G.decDiv6();
+        const q = n / b;
+        return [`${n} ÷ ${b} = ? (as a decimal)`, choices(String(q), [String(q * 10), String(Math.floor(q)), dec(q + 0.5, 3), dec(q / 10, 4)]), 0, `Keep dividing past the decimal point: ${n} ÷ ${b} = ${q}. Check: ${b} × ${q} = ${n}.`];
+      }
+      const d = r(2, 9), q = r(3, 40), n = (q * d) / 10;
+      return [`${n} ÷ ${d / 10} = ?`, choices(String(q), [String(q * 10), String(q / 10), String(q + 1), String(q - 1)]), 0, `Multiply both numbers by 10: ${Math.round(n * 10)} ÷ ${d} = ${q}. Check: ${d / 10} × ${q} = ${n}.`];
+    },
+    distrib6() {
+      const k = r(0, 2);
+      if (k === 0) { const n = r(2, 9), m = r(2, 9); return [`Which expression equals ${n}(x + ${m})?`, choices(`${n}x + ${n * m}`, [`${n}x + ${m}`, `${n + 1}x + ${m}`, `${n}x + ${n + m}`]), 0, `Distribute: multiply ${n} by x and by ${m}. ${n} × x = ${n}x and ${n} × ${m} = ${n * m}.`]; }
+      if (k === 1) { const g = pick([2, 3, 4, 5, 6, 7, 8, 9]), a = r(2, 9), b = r(2, 9); if (a === b || gcd(a, b) !== 1) return G.distrib6(); return [`Use the distributive property to rewrite ${g * a} + ${g * b} using the greatest common factor.`, choices(`${g}(${a} + ${b})`, [`${a}(${g} + ${b})`, `${g}(${a} × ${b})`, `${g + 1}(${a} + ${b})`]), 0, `The GCF of ${g * a} and ${g * b} is ${g}. ${g * a} = ${g} × ${a} and ${g * b} = ${g} × ${b}, so ${g}(${a} + ${b}) = ${g * a + g * b}.`]; }
+      const n = r(3, 9), a = r(11, 29); return [`Use the distributive property to find ${n} × ${a} in your head: ${n} × (${a - (a % 10)} + ${a % 10}) = ?`, choices(String(n * a), [String(n * a + n), String(n * a - n), String(n * (a - (a % 10)) + a % 10)]), 0, `${n} × ${a - (a % 10)} = ${n * (a - (a % 10))} and ${n} × ${a % 10} = ${n * (a % 10)}. Add them: ${n * a}.`];
+    },
+    boxBinom6() {
+      const a = r(2, 9), b = r(2, 9);
+      return [`Use a box (area) model to multiply (x + ${a})(x + ${b}).`, choices(`x² + ${a + b}x + ${a * b}`, [`x² + ${a * b}x + ${a + b}`, `x² + ${a + b}`, `2x + ${a + b}`, `x² + ${a * b}`]), 0, `Boxes: x · x = x², x · ${b} = ${b}x, ${a} · x = ${a}x, ${a} · ${b} = ${a * b}. Add like terms: x² + ${a + b}x + ${a * b}.`];
+    },
+
     // ----- Grade 7 -----
     integers7() {
       const a = r(-15, 15), b = r(-15, 15) || 3;

@@ -1,14 +1,15 @@
 # Little Learner 🦉
 
-A study-and-quiz site for **3rd, 5th, and 7th grade** (plus 8th grade, and a growing 4th grade starting with Math), organized around the **Virginia Standards of Learning (SOL)** used by Chesterfield County Public Schools.
+A study-and-quiz site for **3rd, 5th, and 7th grade** (plus 8th grade, a full 4th grade, and a 6th grade that starts with Math), organized around the **Virginia Standards of Learning (SOL)** used by Chesterfield County Public Schools.
 
 ## What's inside
 
 | Grade | Math | English | Science | History & Social Science |
 |---|---|---|---|---|
 | 3 | 11 units | 10 units | 8 units | 7 units: Greece, Rome, Mali, explorers, geography, economics, civics |
-| 4 | 4 units (multiplication & division methods) | coming soon | coming soon | coming soon |
+| 4 | 4 units (multiplication & division methods) | 9 units | 8 units | 10 units: Virginia Studies |
 | 5 | 17 units | 9 units | 10 units | 9 units: U.S. History to 1865 |
+| 6 | 4 units (multiplication & division methods, distributive property) | coming soon | coming soon | coming soon |
 | 7 | 11 units | 8 units | 9 units (Life Science) | 15 units: U.S. History 1865 to the Present (plus a 9-section Health & PE subject) |
 | 8 | 8 units (Math 8) | 8 units (English 8) | 8 units (Physical Science) | 18 units: Civics & Economics |
 
@@ -106,3 +107,8 @@ CCPS pages list social studies for grades 6 and 7 and Civics & Economics for gra
 - **Grade 8** has Math 8, English 8, Physical Science (`data/grade8-math.js`, `grade8-english.js`, `grade8-science.js`, 8 sections each) and **Civics & Economics** (`data/grade8.js` and `data/grade8-social.js`, 18 sections). Bonus banks are `data/bonus-g8-*.js`.
 - `data/grade7-health.js` adds a **Health & PE** subject to Grade 7 with nine sections (banks in `data/bonus-g7-health*.js`).
 - Keys for bonus banks and extras are `grade/subject/unit`, for example `7/ushistory/cold-war` and `8/history/courts`.
+
+## Grade 4 and Grade 6
+
+- **Grade 4** (`data/grade4.js`, `grade4-english.js`, `grade4-science.js`, `grade4-history.js`): Math (multiplication & division methods, with bonus banks in `bonus-g4-math.js`), English (9 units), Science (8 units), and History & Social Science (10 units of Virginia Studies). The English, Science, and History units have study guides, vocabulary, and quizzes; they do not have bonus banks yet. Standards labels on these units are general; check topics against your school's pacing guide.
+- **Grade 6** (`data/grade6.js`): Math only so far: the box model and partial products with larger numbers and decimals, standard algorithm, lattice, long division with 2-digit divisors and decimal quotients, and the distributive property with a box-method preview for algebra. Other Grade 6 subjects are not added yet.

@@ -1,10 +1,10 @@
 /* Grade 4 curriculum (Virginia Standards of Learning), starting with Math: multiplying and dividing whole numbers
-   with every common method, including the box (area) model. Other Grade 4 subjects can be added to this grade later.
+   with every common method, including the box (area) model. Grade 4 English, Science, and History are in grade4-english.js, grade4-science.js, and grade4-history.js.
    Question format: [question, [choices...], indexOfCorrectChoice, explanation]. Correct answer is listed first. */
 window.CURRICULUM = window.CURRICULUM || {};
 window.CURRICULUM[4] = {
   title: "Building Math Power",
-  intro: "Fourth grade builds fluent multiplication and division with larger whole numbers. This grade starts with the multiplication and division methods taught in class (box model, partial products, standard algorithm, lattice, partial quotients, and long division). More fourth grade units are coming.",
+  intro: "Fourth grade builds fluent multiplication and division with larger whole numbers (including the box model and other methods taught in class), reading and writing skills, adaptations, ecosystems, weather and Virginia's watersheds in science, and Virginia Studies from the first Virginians to today.",
   subjects: [
     {
       id: "math", name: "Math", icon: "➗", standards: "2023 Mathematics SOL",

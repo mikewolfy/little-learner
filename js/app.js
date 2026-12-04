@@ -10,7 +10,7 @@
   const BONUS = window.BONUS;
   const MR = window.MATH_ROADMAP || { stages: [], topics: [], links: {}, pathways: { head: [], rows: [] }, strands: [] };
   const mrTopic = (id) => MR.topics.find((t) => t.id === id);
-  const MR_HERE = { 3: "arithmetic", 4: "arithmetic", 5: "fractions-decimals", 7: "pre-algebra" };   // where each grade sits on the roadmap
+  const MR_HERE = { 3: "arithmetic", 4: "arithmetic", 6: "ratios-proportions", 5: "fractions-decimals", 7: "pre-algebra" };   // where each grade sits on the roadmap
   const GRADES = Object.keys(C).map(Number).sort((a, b) => a - b);
   const QUIZ_LENGTH = 10;
   const LONG_LENGTH = 20;
