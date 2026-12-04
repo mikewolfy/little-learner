@@ -240,6 +240,30 @@
       return [`${n} ${item} are shared equally by ${per} friends. How many are left over?`, choices(rem, [full, rem + 1, 0].filter((x) => x !== rem), near(rem, 3)), 0, `${n} ÷ ${per} = ${full} R${rem}. The remainder is ${rem}.`];
     },
 
+    // ----- Grade 4: multiplication & division methods (up to 2-digit × 2-digit and 4-digit ÷ 1-digit) -----
+    boxMult4() {
+      const two = Math.random() < 0.5, a = r(12, 79), b = two ? r(11, 49) : r(3, 9), ta = Math.floor(a / 10) * 10, oa = a % 10, p = a * b;
+      if (!oa) return G.boxMult4();
+      if (!two) return [`Box model for ${a} × ${b}: split ${a} into ${ta} + ${oa}. The boxes are ${ta * b} and ${oa * b}. What is ${a} × ${b}?`, choices(fmt(p), [fmt(p + 10), fmt(p - 10 > 0 ? p - 10 : p + 20), fmt(ta * b + oa)]), 0, `${fmt(ta * b)} + ${fmt(oa * b)} = ${fmt(p)}.`];
+      const tb = Math.floor(b / 10) * 10, ob = b % 10;
+      if (!ob) return G.boxMult4();
+      const parts = [ta * tb, ta * ob, oa * tb, oa * ob], w = pick([0, 1, 2, 3]);
+      const lab = [`${ta} × ${tb}`, `${ta} × ${ob}`, `${oa} × ${tb}`, `${oa} × ${ob}`][w];
+      return [`Box model for ${a} × ${b} (${ta} + ${oa} and ${tb} + ${ob}). What goes in the box for ${lab}?`, choices(fmt(parts[w]), [fmt(parts[w] * 10), fmt(parts[w] + 10), fmt(parts[w] + ta)]), 0, `${lab} = ${fmt(parts[w])}. All four boxes: ${parts.map(fmt).join(", ")}, which total ${fmt(p)}.`];
+    },
+    stdMult4() {
+      const k = r(0, 2), a = k === 2 ? r(12, 99) : k === 1 ? r(1234, 4987) : r(123, 987), b = k === 2 ? r(12, 49) : r(3, 9), p = a * b;
+      return [`${fmt(a)} × ${b} = ?`, choices(fmt(p), [fmt(p + 10), fmt(Math.max(0, p - 100)), fmt(p + 100), fmt(Math.max(0, p - 10))]), 0, `Multiply one place at a time and regroup (carry) when a product is 10 or more.${k === 2 ? ` Partial products: ${a} × ${b % 10} = ${fmt(a * (b % 10))} and ${a} × ${Math.floor(b / 10) * 10} = ${fmt(a * Math.floor(b / 10) * 10)}.` : ""}`];
+    },
+    areaDiv4() {
+      const b = r(3, 9), q1 = r(1, 9) * 10, q2 = r(2, 9), a = b * (q1 + q2);
+      return [`Area model for ${fmt(a)} ÷ ${b}: ${b} × ${q1} = ${b * q1}, and ${fmt(a - b * q1)} is left. What is ${fmt(a)} ÷ ${b}?`, choices(q1 + q2, [q1, q2, q1 + q2 + 1, q1 + q2 - 1]), 0, `${a - b * q1} ÷ ${b} = ${q2}, so the quotient is ${q1} + ${q2} = ${q1 + q2}.`];
+    },
+    longDiv4() {
+      const b = r(2, 9), q = r(105, 989), rem = r(0, b - 1), a = b * q + rem, ans = rem ? `${q} R${rem}` : String(q);
+      return [`${fmt(a)} ÷ ${b} = ?`, choices(ans, [rem ? `${q + 1} R${rem}` : String(q + 1), rem ? `${q - 1} R${rem}` : String(q - 1), `${q + 10}${rem ? ` R${rem}` : ""}`]), 0, `Divide, multiply, subtract, bring down. ${b} × ${q} = ${fmt(b * q)}${rem ? `, and ${rem} is left over` : ""}. Check: ${b} × ${q} + ${rem} = ${fmt(a)}.`];
+    },
+
     // ----- Grade 7 -----
     integers7() {
       const a = r(-15, 15), b = r(-15, 15) || 3;

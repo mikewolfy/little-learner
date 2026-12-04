@@ -10,7 +10,7 @@
   const BONUS = window.BONUS;
   const MR = window.MATH_ROADMAP || { stages: [], topics: [], links: {}, pathways: { head: [], rows: [] }, strands: [] };
   const mrTopic = (id) => MR.topics.find((t) => t.id === id);
-  const MR_HERE = { 3: "arithmetic", 5: "fractions-decimals", 7: "pre-algebra" };   // where each grade sits on the roadmap
+  const MR_HERE = { 3: "arithmetic", 4: "arithmetic", 5: "fractions-decimals", 7: "pre-algebra" };   // where each grade sits on the roadmap
   const GRADES = Object.keys(C).map(Number).sort((a, b) => a - b);
   const QUIZ_LENGTH = 10;
   const LONG_LENGTH = 20;
@@ -763,7 +763,7 @@
         </div>
 
         <h2>Practice on this site</h2>
-        ${t.onSite.length ? `<ul class="onsite">${t.onSite.map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join("")}</ul>` : `<p class="muted">This site currently covers Grades 3, 5, and 7, so there is no practice for this level yet. See the levels that lead up to it to make sure the foundation is strong.</p>`}
+        ${t.onSite.length ? `<ul class="onsite">${t.onSite.map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join("")}</ul>` : `<p class="muted">This site currently covers Grades 3 to 8, so there is no practice for this level yet. See the levels that lead up to it to make sure the foundation is strong.</p>`}
 
         <div class="btn-row">
           ${prev ? `<a class="btn secondary" href="#/math/${prev.id}">← ${esc(prev.title)}</a>` : ""}

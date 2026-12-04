@@ -1,13 +1,14 @@
 # Little Learner 🦉
 
-A study-and-quiz site for **3rd, 5th, and 7th grade** (plus 8th grade Civics & Economics), organized around the **Virginia Standards of Learning (SOL)** used by Chesterfield County Public Schools.
+A study-and-quiz site for **3rd, 5th, and 7th grade** (plus 8th grade, and a growing 4th grade starting with Math), organized around the **Virginia Standards of Learning (SOL)** used by Chesterfield County Public Schools.
 
 ## What's inside
 
 | Grade | Math | English | Science | History & Social Science |
 |---|---|---|---|---|
 | 3 | 11 units | 10 units | 8 units | 7 units: Greece, Rome, Mali, explorers, geography, economics, civics |
-| 5 | 12 units | 9 units | 10 units | 9 units: U.S. History to 1865 |
+| 4 | 4 units (multiplication & division methods) | coming soon | coming soon | coming soon |
+| 5 | 17 units | 9 units | 10 units | 9 units: U.S. History to 1865 |
 | 7 | 11 units | 8 units | 9 units (Life Science) | 15 units: U.S. History 1865 to the Present (plus a 9-section Health & PE subject) |
 | 8 | 8 units (Math 8) | 8 units (English 8) | 8 units (Physical Science) | 18 units: Civics & Economics |
 
@@ -27,9 +28,9 @@ Practice for this unit lives in `data/grade3-unit1-more.js` (about 390 extra que
 
 To feature the next unit, copy that file, change the content, add a `<script>` tag for it in `index.html`, and set `focus` on the grade to point at the new section.
 
-## Multiplication & division methods (Grade 5)
+## Multiplication & division methods (Grades 4 and 5)
 
-`data/grade5-whole-numbers.js` adds five Grade 5 Math units that teach every common method side by side: **box (area) model and partial products**, the **standard algorithm and lattice multiplication**, **mental strategies** (arrays, skip counting, distributive property, double and halve, compensation, estimating), **division strategies** (fact families, repeated subtraction, partial quotients, area-model division), and **long division with interpreting remainders**. Each unit has diagrams in its worked examples, vocabulary, a quiz, random generators in `js/generators.js` (`boxMult5`, `partialProd5`, `stdMult5`, `latticeCell5`, `mentalMult5`, `areaDiv5`, `partialQuot5`, `longDiv2d5`, `divCheck5`, `remainder5`), bonus banks in `data/bonus-g5-wholenum.js`, and a 20-question **Multiply & Divide Methods Test** on the Grade 5 Math page.
+`data/grade4.js` adds a **Grade 4** with a Math subject containing four units on the same methods, sized for 4th grade (up to 2-digit × 2-digit multiplication and 4-digit ÷ 1-digit division), with its own bonus banks in `data/bonus-g4-math.js`. `data/grade5-whole-numbers.js` adds five Grade 5 Math units that teach every common method side by side: **box (area) model and partial products**, the **standard algorithm and lattice multiplication**, **mental strategies** (arrays, skip counting, distributive property, double and halve, compensation, estimating), **division strategies** (fact families, repeated subtraction, partial quotients, area-model division), and **long division with interpreting remainders**. Each unit has diagrams in its worked examples, vocabulary, a quiz, random generators in `js/generators.js` (`boxMult5`, `partialProd5`, `stdMult5`, `latticeCell5`, `mentalMult5`, `areaDiv5`, `partialQuot5`, `longDiv2d5`, `divCheck5`, `remainder5`), bonus banks in `data/bonus-g5-wholenum.js`, and a 20-question **Multiply & Divide Methods Test** on the Grade 5 Math page.
 
 ## Reading comprehension (Grades 3 and 7)
 
