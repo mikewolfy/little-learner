@@ -1,0 +1,34 @@
+/* College Courses section styles (kept separate from the K-12 styles). */
+.college-controls { margin: 16px 0 8px; }
+.college-search {
+  width: 100%; max-width: 560px; font: inherit; padding: 10px 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+}
+.college-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.chip-row .chip { text-decoration: none; cursor: pointer; }
+.chip-row .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.college-count { margin: 10px 0 0; font-size: 0.9rem; }
+.college-cat { margin-top: 28px; scroll-margin-top: 70px; }
+.college-cat h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.course-card[hidden], .college-cat[hidden] { display: none; }
+.course-card h3 { margin: 6px 0 0; font-size: 1.08rem; }
+.course-card p { font-size: 0.93rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.course-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem; }
+.lvl { font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.lvl-Intro { color: #1b7f4b; }
+.lvl-Intermediate { color: #b36b00; }
+.lvl-Advanced { color: #b0342f; }
+@media (prefers-color-scheme: dark) {
+  .lvl-Intro { color: #6fd9a0; }
+  .lvl-Intermediate { color: #ffc266; }
+  .lvl-Advanced { color: #ff938c; }
+}
+.course-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 12px; }
+.course-cols { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 16px; }
+.course-cols ul { margin: 6px 0 0; padding-left: 1.2em; }
+.course-cols li { margin: 4px 0; }
+.lessons-soon { text-align: center; border-style: dashed; padding: 24px 16px; }
+.lessons-soon p { max-width: 520px; margin: 8px auto 0; }
+.course-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 8px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
