@@ -1,10 +1,10 @@
 /* Grade 6 curriculum (Virginia Standards of Learning), starting with Math: multiplying and dividing larger whole numbers
-   and decimals with every common method, and the distributive property (including the box method).
+   and decimals with every common method, and the distributive property (including the box method). English, Science, and History are in grade6-english.js, grade6-science.js, and grade6-history.js.
    Question format: [question, [choices...], indexOfCorrectChoice, explanation]. Correct answer is listed first. */
 window.CURRICULUM = window.CURRICULUM || {};
 window.CURRICULUM[6] = {
   title: "Bridge to Middle School Math",
-  intro: "Sixth grade builds fluency with whole numbers, decimals, and fractions, and starts ratios, integers, and algebraic expressions. This grade starts with the multiplication and division methods and the distributive property. More sixth grade units are coming.",
+  intro: "Sixth grade builds fluency with whole numbers, decimals, and fractions (including the box model and other multiplication and division methods), the distributive property, close reading and writing with evidence, the solar system, energy, weather and water in science, and world history from early humans to 1500.",
   subjects: [
     {
       id: "math", name: "Math", icon: "➗", standards: "2023 Mathematics SOL",
