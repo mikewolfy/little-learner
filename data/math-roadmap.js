@@ -148,7 +148,12 @@ window.MATH_ROADMAP = {
       ready: ["Can find a unit rate", "Can solve a simple proportion", "Understands that a percent is a part out of 100"],
       tips: ["Compare unit prices together at the grocery store.", "Double or halve a recipe.", "Ask “What stays the same?” to spot a proportional relationship."],
       onSite: [
-        { label: "Grade 7: Ratios, Rates & Percents", href: "#/learn/7/math/proportions" },
+        { label: "Grade 7: Ratios, Rates & Percents (review)", href: "#/learn/7/math/proportions" },
+        { label: "Grade 7: Ratios & Simplifying", href: "#/learn/7/math/ratio-basics" },
+        { label: "Grade 7: Unit Rates", href: "#/learn/7/math/unit-rates" },
+        { label: "Grade 7: Solving Proportions", href: "#/learn/7/math/solve-proportions" },
+        { label: "Grade 7: Scale Drawings & Sharing", href: "#/learn/7/math/ratio-applications" },
+        { label: "Grade 7: Percent Problems", href: "#/learn/7/math/percent-problems" },
         { label: "Grade 7: Proportional Relationships & Slope", href: "#/learn/7/math/slope" },
         { label: "Grade 7 Proportions worksheet", href: "#/worksheet/7/num-proportions" },
         { label: "Grade 5 Gifted: Ratios & Rates (preview)", href: "#/learn/5/advanced/ratios" },

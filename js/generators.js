@@ -305,6 +305,65 @@
       return [`Use a box (area) model to multiply (x + ${a})(x + ${b}).`, choices(`x² + ${a + b}x + ${a * b}`, [`x² + ${a * b}x + ${a + b}`, `x² + ${a + b}`, `2x + ${a + b}`, `x² + ${a * b}`]), 0, `Boxes: x · x = x², x · ${b} = ${b}x, ${a} · x = ${a}x, ${a} · ${b} = ${a * b}. Add like terms: x² + ${a + b}x + ${a * b}.`];
     },
 
+    // ----- Grade 7 ratios -----
+    ratioSimplify7() {
+      const a = r(2, 9), b = r(2, 9), k = r(2, 9);
+      if (gcd(a, b) !== 1 || a === b) return G.ratioSimplify7();
+      return [`Write the ratio ${a * k}:${b * k} in simplest form.`, choices(`${a}:${b}`, [`${b}:${a}`, `${a * k}:${b}`, `${a}:${b * k}`]), 0, `Divide both terms by their GCF, ${k}: ${a * k} ÷ ${k} = ${a} and ${b * k} ÷ ${k} = ${b}.`];
+    },
+    ratioPart7() {
+      const a = r(2, 8), b = r(2, 8), k = r(2, 6);
+      if (gcd(a, b) !== 1 || a === b) return G.ratioPart7();
+      const tot = (a + b) * k;
+      return [`A group of ${tot} has boys to girls in the ratio ${a}:${b}. How many are girls?`, choices(b * k, [a * k, tot - b, (b * k) + k]), 0, `${a} + ${b} = ${a + b} parts. ${tot} ÷ ${a + b} = ${k} per part. Girls: ${b} × ${k} = ${b * k}.`];
+    },
+    equivRatio7() {
+      const a = r(2, 9), b = r(2, 9), k = r(2, 9), j = pick([2, 3, 4, 5, 10].filter((x) => x !== k));
+      if (a === b || gcd(a, b) !== 1) return G.equivRatio7();
+      return [`Find the missing number: ${a}:${b} = ${a * k}:?`, choices(b * k, [b + k, b * k + a, b * j]), 0, `The scale factor is ${a * k} ÷ ${a} = ${k}, so the missing number is ${b} × ${k} = ${b * k}.`];
+    },
+    ratioTable7() {
+      const a = r(2, 9), b = r(2, 9), k = r(3, 9);
+      if (a === b || gcd(a, b) !== 1) return G.ratioTable7();
+      return [`A ratio table has the columns ${a} → ${b} and ${a * 2} → ${b * 2}. What goes with ${a * k} in the same table?`, choices(b * k, [b + a * (k - 1), b * k + 1, b * (k - 1)]), 0, `Each column is ${a}:${b} scaled. ${a * k} is ${a} × ${k}, so multiply ${b} by ${k}: ${b * k}.`];
+    },
+    unitPrice7() {
+      const n = r(3, 12), c = r(2, 9) * 0.25 + 0.5, n2 = n + r(2, 6), c2 = c * (n2 / n) * pick([0.9, 1.1, 1.2]);
+      const u1 = c / n, u2 = c2 / n2;
+      if (Math.abs(u1 - u2) < 0.005) return G.unitPrice7();
+      const cheap = u1 < u2 ? "A" : "B";
+      return [`Pack A: ${n} items for $${c.toFixed(2)}. Pack B: ${n2} items for $${c2.toFixed(2)}. Which is the better buy?`, choices(`Pack ${cheap}`, [`Pack ${cheap === "A" ? "B" : "A"}`, "They cost the same per item", "Cannot tell"]), 0, `Pack A: $${c.toFixed(2)} ÷ ${n} = $${u1.toFixed(3)} per item. Pack B: $${c2.toFixed(2)} ÷ ${n2} = $${u2.toFixed(3)} per item. Pack ${cheap} is cheaper per item.`];
+    },
+    speedRate7() {
+      const v = r(3, 16) * 5, t = r(2, 6), t2 = r(2, 8);
+      return [`A train travels ${v * t} miles in ${t} hours. At the same speed, how far does it go in ${t + t2} hours?`, choices(`${v * (t + t2)} miles`, [`${v * t2} miles`, `${v * t + t2} miles`, `${v * t * (t + t2)} miles`]), 0, `Speed = ${v * t} ÷ ${t} = ${v} mph. Distance = ${v} × ${t + t2} = ${v * (t + t2)} miles.`];
+    },
+    propWord7() {
+      const a = r(2, 8), u = r(2, 9), k = r(2, 7), w = pick([2, 3, 4, 5]);
+      const q = a * k + w;
+      return [`${a} tickets cost $${a * u}. How much do ${q} tickets cost at the same price?`, choices(`$${q * u}`, [`$${a * u + q}`, `$${(a * u) * k}`, `$${q * u + u}`]), 0, `Unit price = $${a * u} ÷ ${a} = $${u}. ${q} × $${u} = $${q * u}.`];
+    },
+    ratioShare7() {
+      const a = r(1, 6), b = r(2, 8), k = r(3, 12) * 2;
+      if (a === b) return G.ratioShare7();
+      const tot = (a + b) * k;
+      return [`Two friends share $${tot} in the ratio ${a}:${b}. How much does the one with the ${b} share get?`, choices(`$${b * k}`, [`$${a * k}`, `$${tot / 2}`, `$${tot - k}`]), 0, `${a} + ${b} = ${a + b} parts. $${tot} ÷ ${a + b} = $${k} per part. ${b} × $${k} = $${b * k}.`];
+    },
+    scaleMap7() {
+      const s = pick([5, 10, 20, 25, 50]), d = r(2, 9) + pick([0, 0.5]);
+      const real = d * s;
+      return [`A map uses the scale 1 inch = ${s} miles. Two cities are ${d} inches apart on the map. What is the real distance?`, choices(`${dec(real)} miles`, [`${dec(d + s)} miles`, `${dec(s / d)} miles`, `${dec(real + s)} miles`]), 0, `Multiply the map distance by the scale: ${d} × ${s} = ${dec(real)} miles.`];
+    },
+    percentWhole7() {
+      const p = pick([10, 20, 25, 40, 50, 60, 75]), w = pick([20, 40, 60, 80, 120, 200, 400]);
+      const part = (p / 100) * w;
+      return [`${dec(part)} is ${p}% of what number?`, choices(w, [dec(part * p), dec(part * (p / 100)), w + part]), 0, `part = percent × whole, so whole = ${dec(part)} ÷ ${p / 100} = ${w}.`];
+    },
+    percentChange7() {
+      const old = r(4, 40) * 5, p = pick([10, 20, 25, 40, 50]), up = Math.random() < 0.5;
+      const nw = up ? old * (1 + p / 100) : old * (1 - p / 100);
+      return [`A price changes from $${dec(old)} to $${dec(nw)}. What is the percent ${up ? "increase" : "decrease"}?`, choices(`${p}%`, [`${p + 10}%`, `${Math.max(5, p - 5)}%`, `${dec(Math.abs(nw - old))}%`]), 0, `Change = $${dec(Math.abs(nw - old))}. Divide by the ORIGINAL price: ${dec(Math.abs(nw - old))} ÷ ${dec(old)} = ${p / 100} = ${p}%.`];
+    },
     // ----- Grade 7 -----
     integers7() {
       const a = r(-15, 15), b = r(-15, 15) || 3;

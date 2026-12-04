@@ -122,3 +122,7 @@ CCPS pages list social studies for grades 6 and 7 and Civics & Economics for gra
 ### College lessons
 
 Lessons live in `data/lessons-econ.js` and `data/lessons-cs.js` and attach to a course with `add(courseId, [lesson, ...])`. A lesson is `{id, title, summary, minutes, goals, blocks, takeaways, quiz}`; `js/college-lesson.js` renders it at `#/college/<course>/<lesson>`, including interactive widgets (supply and demand, calculators, stack/queue, BST, hash table, Big-O, code tracer) and a scored quiz. Done so far: Microeconomics, Macroeconomics, Intro Programming, Data Structures.
+
+### Grade 7 ratios sequence
+
+`data/grade7-ratios.js` adds six Grade 7 math units before the original "Ratios, Rates & Percents" review unit (ratio basics, equivalent ratios, unit rates, solving proportions, scale drawings/sharing/recipes, percent problems) plus a 20-question "Ratios, Rates & Proportions Test" mix. Generators are in `js/generators.js` and bonus banks in `data/bonus-g7-ratios.js`.
