@@ -27,6 +27,10 @@ Practice for this unit lives in `data/grade3-unit1-more.js` (about 390 extra que
 
 To feature the next unit, copy that file, change the content, add a `<script>` tag for it in `index.html`, and set `focus` on the grade to point at the new section.
 
+## Multiplication & division methods (Grade 5)
+
+`data/grade5-whole-numbers.js` adds five Grade 5 Math units that teach every common method side by side: **box (area) model and partial products**, the **standard algorithm and lattice multiplication**, **mental strategies** (arrays, skip counting, distributive property, double and halve, compensation, estimating), **division strategies** (fact families, repeated subtraction, partial quotients, area-model division), and **long division with interpreting remainders**. Each unit has diagrams in its worked examples, vocabulary, a quiz, random generators in `js/generators.js` (`boxMult5`, `partialProd5`, `stdMult5`, `latticeCell5`, `mentalMult5`, `areaDiv5`, `partialQuot5`, `longDiv2d5`, `divCheck5`, `remainder5`), bonus banks in `data/bonus-g5-wholenum.js`, and a 20-question **Multiply & Divide Methods Test** on the Grade 5 Math page.
+
 ## Reading comprehension (Grades 3 and 7)
 
 Each of these grades has a **Reading Comprehension** subject (`data/reading-grade3.js`, `data/reading-grade7.js`) with skills guides and original passages. A unit that has a `passage` shows the passage on its study page and keeps it beside every quiz question (with a show/hide toggle and a read-aloud button). Passage formats: `prose`, `poem`, `script`, and `steps`; a line starting with `## ` becomes a heading. To add a passage, copy an existing passage unit and replace its `passage`, `vocab`, and `questions`.

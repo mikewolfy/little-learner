@@ -183,6 +183,63 @@
       return [`${a} ÷ ${b} = ?`, choices(ans, [rem ? `${q + 1} R${rem}` : String(q + 1), rem ? `${q} R${rem + 1 < b ? rem + 1 : 0}` : `${q} R1`, String(q - 1)]), 0, `${b} × ${q} = ${b * q}${rem ? `, with ${rem} left over` : ""}. Check: ${b} × ${q} + ${rem} = ${a}.`];
     },
 
+    // ----- Grade 5: multiplication & division methods -----
+    boxMult5() {
+      const a = r(12, 79), b = r(11, 59), ta = Math.floor(a / 10) * 10, oa = a % 10, tb = Math.floor(b / 10) * 10, ob = b % 10;
+      if (!oa || !ob) return G.boxMult5();
+      const parts = [ta * tb, ta * ob, oa * tb, oa * ob], p = a * b;
+      if (Math.random() < 0.5) {
+        const which = pick([0, 1, 2, 3]);
+        const lab = [`${ta} × ${tb}`, `${ta} × ${ob}`, `${oa} × ${tb}`, `${oa} × ${ob}`][which];
+        return [`You use a box (area) model for ${a} × ${b}. Split ${a} into ${ta} + ${oa} and ${b} into ${tb} + ${ob}. What is the box for ${lab}?`, choices(fmt(parts[which]), [fmt(parts[which] * 10), fmt(parts[which] / 10 >= 1 ? parts[which] / 10 : parts[which] + 10), fmt(parts[which] + ta)]), 0, `${lab} = ${fmt(parts[which])}. The four boxes are ${parts.map(fmt).join(", ")}.`];
+      }
+      return [`Box model for ${a} × ${b}: the four boxes are ${parts.map(fmt).join(", ")}. What is ${a} × ${b}?`, choices(fmt(p), [fmt(p + 10), fmt(p - 100 > 0 ? p - 100 : p + 100), fmt(parts[0] + parts[3])]), 0, `Add the boxes: ${parts.map(fmt).join(" + ")} = ${fmt(p)}.`];
+    },
+    partialProd5() {
+      const a = r(112, 689), b = r(3, 9), h = Math.floor(a / 100) * 100, t = Math.floor((a % 100) / 10) * 10, o = a % 10, p = a * b;
+      return [`Use partial products to find ${a} × ${b}. (${h} × ${b}) + (${t} × ${b}) + (${o} × ${b}) = ?`, choices(fmt(p), [fmt(p + 10 * b), fmt(p - 100), fmt(h * b + t + o)]), 0, `${fmt(h * b)} + ${fmt(t * b)} + ${fmt(o * b)} = ${fmt(p)}.`];
+    },
+    stdMult5() {
+      const two = Math.random() < 0.5, a = two ? r(123, 987) : r(1234, 4987), b = two ? r(12, 48) : r(3, 9), p = a * b;
+      const d = (x) => Math.max(0, x);
+      return [`${fmt(a)} × ${b} = ?`, choices(fmt(p), [fmt(p + 10), fmt(d(p - 100)), fmt(p + 1000), fmt(d(p - 10))]), 0, `Multiply with the standard algorithm, one place at a time, and regroup (carry) when a digit product is 10 or more.${two ? ` Partial products: ${a} × ${b % 10} = ${fmt(a * (b % 10))} and ${a} × ${Math.floor(b / 10) * 10} = ${fmt(a * Math.floor(b / 10) * 10)}.` : ""} Estimate to check: about ${fmt(Math.round(a / 100) * 100 * b)}.`];
+    },
+    latticeCell5() {
+      const x = r(3, 9), y = r(3, 9), p = x * y, t = Math.floor(p / 10), o = p % 10;
+      return [`In lattice multiplication, you multiply ${x} × ${y} in one box. What goes above and below the diagonal?`, choices(`${t} above, ${o} below`, [`${o} above, ${t} below`, `${p} above, 0 below`, `0 above, ${p} below`]), 0, `${x} × ${y} = ${p}. Put the tens digit (${t}) above the diagonal and the ones digit (${o}) below it.`];
+    },
+    mentalMult5() {
+      const k = r(0, 3);
+      if (k === 0) { const n = pick([14, 16, 18, 22, 24, 32, 36, 44]); const p = n * 25; return [`Double and halve to find ${n} × 25. (Halve ${n}, double 25...)`, choices(fmt(p), [fmt(p / 5), fmt(p + 25), fmt(p - 50)]), 0, `${n} × 25 = ${n / 2} × 50 = ${n / 4 === Math.floor(n / 4) ? `${n / 4} × 100 = ` : ""}${fmt(p)}. Four 25s make 100, so think of money: quarters.`]; }
+      if (k === 1) { const n = r(3, 9), p = n * 98; return [`Use compensation: ${n} × 98 = ${n} × 100 − ${n} × 2 = ?`, choices(fmt(p), [fmt(n * 100 + n * 2), fmt(p + n), fmt(n * 100 - 2)]), 0, `${n * 100} − ${n * 2} = ${p}.`]; }
+      if (k === 2) { const n = r(12, 98), p = n * 5; return [`Multiply by 5 the quick way: ${n} × 5 = ${n} × 10 ÷ 2 = ?`, choices(fmt(p), [fmt(n * 10), fmt(n * 10 / 5), fmt(p + 5)]), 0, `${n} × 10 = ${n * 10}, half of that is ${p}.`]; }
+      const a = r(4, 9), b = r(12, 19), p = a * b; return [`Break apart ${b} to find ${a} × ${b}: ${a} × 10 + ${a} × ${b - 10} = ?`, choices(fmt(p), [fmt(a * 10 + b - 10), fmt(p + a), fmt(p - 10)]), 0, `${a * 10} + ${a * (b - 10)} = ${p}. This is the distributive property.`];
+    },
+    areaDiv5() {
+      const b = r(11, 25), q1 = r(1, 3) * 10, q2 = r(3, 9), a = b * (q1 + q2);
+      return [`Area model for ${a} ÷ ${b}: ${b} × ${q1} = ${b * q1}, and ${a - b * q1} is left. What is ${a} ÷ ${b}?`, choices(q1 + q2, [q1, q2, q1 + q2 + 1, q1 + q2 - 1]), 0, `${a - b * q1} ÷ ${b} = ${q2}, so the quotient is ${q1} + ${q2} = ${q1 + q2}.`];
+    },
+    partialQuot5() {
+      const b = r(3, 9), c1 = r(1, 3) * 10, c2 = r(2, 9), a = b * (c1 + c2) + r(0, b - 1), q = Math.floor(a / b), rem = a % b;
+      return [`Partial quotients: ${a} ÷ ${b}. First take ${c1} groups of ${b} (${b * c1}). How many groups in all? Give the quotient.`, choices(rem ? `${q} R${rem}` : String(q), [String(c1), rem ? `${q + 1} R${rem}` : String(q + 1), rem ? `${q - 1} R${rem}` : String(q - 1)]), 0, `${a} − ${b * c1} = ${a - b * c1}. Then ${q - c1} more groups of ${b} fit${rem ? `, with ${rem} left over` : ""}. ${c1} + ${q - c1} = ${q}${rem ? ` R${rem}` : ""}.`];
+    },
+    longDiv2d5() {
+      const b = r(11, 38), q = r(12, 89), rem = r(0, b - 1), a = b * q + rem;
+      const ans = rem ? `${q} R${rem}` : String(q);
+      return [`${fmt(a)} ÷ ${b} = ?`, choices(ans, [rem ? `${q + 1} R${rem}` : String(q + 1), rem ? `${q} R${rem + 1 < b ? rem + 1 : rem - 1}` : `${q} R1`, String(q - 1)]), 0, `Divide, multiply, subtract, bring down. ${b} × ${q} = ${fmt(b * q)}${rem ? `, and ${rem} is left over` : ""}. Check: ${b} × ${q} + ${rem} = ${fmt(a)}.`];
+    },
+    divCheck5() {
+      const b = r(3, 9), q = r(12, 60), rem = r(1, b - 1), a = b * q + rem;
+      return [`${a} ÷ ${b} = ${q} R${rem}. Which multiplication check proves it?`, choices(`${b} × ${q} + ${rem} = ${a}`, [`${b} × ${q} − ${rem} = ${a}`, `${b} × ${rem} + ${q} = ${a}`, `${q} × ${rem} = ${a}`]), 0, `Multiply the quotient by the divisor, then add the remainder: ${b * q} + ${rem} = ${a}.`];
+    },
+    remainder5() {
+      const per = r(4, 9), n = per * r(5, 12) + r(1, per - 1), full = Math.floor(n / per), rem = n % per;
+      const k = r(0, 2), item = pick(["cookies", "stickers", "pencils"]);
+      if (k === 0) return [`${n} ${item} are packed ${per} to a box. How many boxes are needed to hold ALL of them?`, choices(full + 1, [full, rem, full + 2]), 0, `${n} ÷ ${per} = ${full} R${rem}. The ${rem} extras need one more box: ${full + 1}.`];
+      if (k === 1) return [`${n} ${item} are packed ${per} to a box. How many FULL boxes can be filled?`, choices(full, [full + 1, rem, full - 1]), 0, `${n} ÷ ${per} = ${full} R${rem}. Only the whole boxes count: ${full}.`];
+      return [`${n} ${item} are shared equally by ${per} friends. How many are left over?`, choices(rem, [full, rem + 1, 0].filter((x) => x !== rem), near(rem, 3)), 0, `${n} ÷ ${per} = ${full} R${rem}. The remainder is ${rem}.`];
+    },
+
     // ----- Grade 7 -----
     integers7() {
       const a = r(-15, 15), b = r(-15, 15) || 3;
