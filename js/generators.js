@@ -305,6 +305,75 @@
       return [`Use a box (area) model to multiply (x + ${a})(x + ${b}).`, choices(`x² + ${a + b}x + ${a * b}`, [`x² + ${a * b}x + ${a + b}`, `x² + ${a + b}`, `2x + ${a + b}`, `x² + ${a * b}`]), 0, `Boxes: x · x = x², x · ${b} = ${b}x, ${a} · x = ${a}x, ${a} · ${b} = ${a * b}. Add like terms: x² + ${a + b}x + ${a * b}.`];
     },
 
+    // ----- Grade 5 Data Lab -----
+    meanSet5() {
+      const n = r(3, 6), m = r(4, 20), devs = [];
+      let left = 0;
+      for (let i = 0; i < n - 1; i++) { const d = r(-3, 3); devs.push(d); left += d; }
+      devs.push(-left);
+      const vals = devs.map((d) => m + d);
+      if (vals.some((v) => v < 0) || new Set(vals).size < 2) return G.meanSet5();
+      const tot = m * n;
+      return [`What is the mean of ${vals.join(", ")}?`, choices(m, [tot, m + 1, m - 1, Math.max(...vals)]), 0, `Total = ${vals.join(" + ")} = ${tot}. Mean = ${tot} ÷ ${n} = ${m}.`];
+    },
+    missingMean5() {
+      const n = r(3, 5), m = r(70, 92), vals = [];
+      for (let i = 0; i < n - 1; i++) vals.push(m + r(-8, 8));
+      const need = m * n - vals.reduce((a, b) => a + b, 0);
+      if (need < 0 || need > 100) return G.missingMean5();
+      return [`A student's first ${n - 1} scores are ${vals.join(", ")}. What score on test ${n} makes the mean ${m}?`, choices(need, [m, need + 5, need - 5, m * n]), 0, `Total needed = ${m} × ${n} = ${m * n}. Scores so far add to ${vals.reduce((a, b) => a + b, 0)}. ${m * n} − ${vals.reduce((a, b) => a + b, 0)} = ${need}.`];
+    },
+    meanTotal5() {
+      const n = r(4, 12), m = r(5, 30);
+      return [`The mean of ${n} numbers is ${m}. What is their total?`, choices(m * n, [m + n, m * n + m, m * (n - 1)]), 0, `Total = mean × count = ${m} × ${n} = ${m * n}.`];
+    },
+    medianSet5() {
+      const n = pick([5, 6, 7, 8]), vals = [];
+      while (vals.length < n) { const v = r(2, 60); if (!vals.includes(v)) vals.push(v); }
+      const sorted = vals.slice().sort((a, b) => a - b), mid = n / 2;
+      const med = n % 2 ? sorted[(n - 1) / 2] : (sorted[mid - 1] + sorted[mid]) / 2;
+      const unordered = vals[Math.floor(n / 2)];
+      return [`What is the median of ${vals.join(", ")}?`, choices(dec(med, 1), [dec(unordered, 1), dec(sorted[0] + (sorted[n - 1] - sorted[0]) / 2, 1), dec(sorted[n - 1], 1), dec(vals.reduce((a, b) => a + b, 0) / n, 1)]), 0, `Order first: ${sorted.join(", ")}. ${n % 2 ? `The middle value is ${med}.` : `The middle two are ${sorted[mid - 1]} and ${sorted[mid]}; their average is ${dec(med, 1)}.`}`];
+    },
+    rangeSet5() {
+      const n = r(5, 8), vals = [];
+      while (vals.length < n) { const v = r(3, 90); if (!vals.includes(v)) vals.push(v); }
+      const hi = Math.max(...vals), lo = Math.min(...vals);
+      return [`What is the range of ${vals.join(", ")}?`, choices(hi - lo, [hi, hi + lo, hi - lo + 10, hi - lo - 1]), 0, `Range = largest − smallest = ${hi} − ${lo} = ${hi - lo}.`];
+    },
+    modeSet5() {
+      const m = r(2, 9), vals = [m, m, m];
+      while (vals.length < 8) { const v = r(1, 12); if (v !== m && vals.filter((x) => x === v).length < 2) vals.push(v); }
+      vals.sort(() => Math.random() - 0.5);
+      return [`What is the mode of ${vals.join(", ")}?`, choices(m, [m + 1, Math.max(...vals), Math.min(...vals)]), 0, `${m} appears three times, more than any other value.`];
+    },
+    stemRead5() {
+      const stem = r(1, 8), l1 = r(0, 4), l2 = r(5, 9);
+      return [`In a stem-and-leaf plot (key: 3 | 7 = 37), the row ${stem} | ${l1} ${l2} shows which values?`, choices(`${stem}${l1} and ${stem}${l2}`, [`${stem}${l1}${l2}`, `${stem}, ${l1} and ${l2}`, `${l1}${stem} and ${l2}${stem}`]), 0, `Pair the stem with each leaf: ${stem}${l1} and ${stem}${l2}.`];
+    },
+    stemCount5() {
+      const rows = [], counts = [];
+      for (let i = 1; i <= 4; i++) { const c = r(1, 6); counts.push(c); rows.push(`${i} | ${Array.from({ length: c }, () => r(0, 9)).sort().join(" ")}`); }
+      const tot = counts.reduce((a, b) => a + b, 0), best = counts.indexOf(Math.max(...counts)) + 1;
+      if (counts.filter((c) => c === Math.max(...counts)).length > 1) return G.stemCount5();
+      return [`A stem-and-leaf plot has the rows ${rows.join(",  ")}. How many values are in the data set?`, choices(tot, [tot + 1, tot - 1, 4, Math.max(...counts)]), 0, `Count the leaves in each row: ${counts.join(" + ")} = ${tot}. (Stem ${best} has the most.)`];
+    },
+    bestCenter5() {
+      const sc = pick([
+        ["find the most popular ice cream flavor in the class", "Mode", "a flavor is a category, and 'most popular' means most frequent"],
+        ["share 48 cookies fairly among 6 students", "Mean", "a fair share is the total divided equally"],
+        ["describe a typical home price when one mansion costs far more than the rest", "Median", "the mansion is an outlier that would pull the mean up"],
+        ["decide which T-shirt size to order the most of", "Mode", "the size bought most often is the mode"],
+        ["find the average number of books read per month when no month is unusual", "Mean", "it is an ordinary average without outliers"],
+        ["describe a typical test score when one score is a zero from an absence", "Median", "the zero is an outlier that would pull the mean down"],
+      ]);
+      return [`Which measure of center is best to ${sc[0]}?`, choices(sc[1], ["Mean", "Median", "Mode", "Range"].filter((x) => x !== sc[1])), 0, `${sc[1]}, because ${sc[2]}.`];
+    },
+    outlierEffect5() {
+      const a = r(10, 30), vals = [a, a + 1, a + 2, a + 3], big = pick([100, 150, 200]);
+      const sum = vals.reduce((x, y) => x + y, 0), mean2 = (sum + big) / 5;
+      return [`The data ${vals.join(", ")} gets a new value of ${big}. Which description is correct?`, choices("The mean rises a lot; the median changes only a little", ["The median rises a lot; the mean changes only a little", "Both change by the same amount", "Neither changes"]), 0, `The mean goes from ${dec(sum / 4, 2)} to ${dec(mean2, 2)}, but the median goes from ${dec(a + 1.5, 1)} to ${a + 2}.`];
+    },
     // ----- Grade 7 ratios -----
     ratioSimplify7() {
       const a = r(2, 9), b = r(2, 9), k = r(2, 9);

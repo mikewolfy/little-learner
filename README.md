@@ -126,3 +126,7 @@ Lessons live in `data/lessons-econ.js` and `data/lessons-cs.js` and attach to a 
 ### Grade 7 ratios sequence
 
 `data/grade7-ratios.js` adds six Grade 7 math units before the original "Ratios, Rates & Percents" review unit (ratio basics, equivalent ratios, unit rates, solving proportions, scale drawings/sharing/recipes, percent problems) plus a 20-question "Ratios, Rates & Proportions Test" mix. Generators are in `js/generators.js` and bonus banks in `data/bonus-g7-ratios.js`.
+
+### Grade 5 Data Lab
+
+`data/grade5-data-lab.js` adds four Grade 5 math units after "Data & Statistics": mean as fair share and balance point, median/mode/range, stem-and-leaf and line plots (with True/False/Can't Tell reasoning), and choosing the best measure of center, plus a 20-question Data Lab Test mix. Generators are in `js/generators.js`; bonus banks in `data/bonus-g5-data.js`.
