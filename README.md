@@ -142,3 +142,7 @@ Lessons live in `data/lessons-econ.js` and `data/lessons-cs.js` and attach to a 
 ### Grade 3 endings and abstract nouns
 
 `data/grade3-endings.js` adds "Adding -ing and -ed" and "Abstract Nouns" sections to Grade 3 Reading Unit 1, plus a "This Week" mix (oo sounds, -ing/-ed, abstract nouns). Generators `ingEd3` and `abstract3` are in `js/generators.js`; bonus banks are in `data/bonus-g3-endings.js`.
+
+### Grade 3 fractions, ecosystems and story elements
+
+`data/grade3-fractions-eco-story.js` adds three fractions units (unit fractions, proper/improper/mixed numbers, composing/decomposing) with a "Fractions Unit Test" mix, an ecosystems unit (living/nonliving, aquatic/terrestrial, relationships) and a "Characters, Setting & Plot" unit with narrative writing. Generators `fracUnit3`, `fracConvert3` and `fracDecomp3` are in `js/generators.js`; bonus banks are in `data/bonus-g3-fractions-eco-story.js`.

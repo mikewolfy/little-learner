@@ -423,6 +423,24 @@
       if (Math.random() < 0.5) { const w = pick(A); return ["Which word is an ABSTRACT noun?", [w, ...C.slice().sort(() => Math.random() - 0.5).slice(0, 2)], 0, `${w} names an idea or feeling you can't touch.`]; }
       const w = pick(C); return ["Which word is a CONCRETE noun?", [w, ...A.slice().sort(() => Math.random() - 0.5).slice(0, 2)], 0, `You can see and touch a ${w}.`];
     },
+    fracUnit3() {
+      const d = pick([2, 3, 4, 5, 6, 8, 10]), n = r(2, d - 1 > 2 ? d - 1 : 2);
+      if (n >= d) return G.fracUnit3();
+      const t = r(0, 2);
+      if (t === 0) return [`Which sum of unit fractions equals ${n}/${d}?`, choices(Array(n).fill(`1/${d}`).join(" + "), [Array(n + 1).fill(`1/${d}`).join(" + "), Array(n).fill(`1/${d + 1}`).join(" + "), Array(Math.max(1, n - 1)).fill(`1/${d}`).join(" + ")]), 0, `${n}/${d} is ${n} copies of 1/${d}.`];
+      if (t === 1) return [`${Array(n).fill(`1/${d}`).join(" + ")} = ?`, choices(`${n}/${d}`, [`${n}/${d * n}`, `1/${d * n}`, `${n + d}/${d}`]), 0, `Add the unit fractions: ${n} of them make ${n}/${d}. The denominator stays ${d}.`];
+      return [`How many 1/${d} pieces make 1 whole?`, choices(d, [d + 1, d - 1, 1]), 0, `${d}/${d} = 1, so it takes ${d} pieces.`];
+    },
+    fracConvert3() {
+      const d = pick([2, 3, 4, 5, 6, 8]), q = r(1, 4), rem = r(1, d - 1), n = q * d + rem;
+      if (Math.random() < 0.5) return [`Write ${n}/${d} as a mixed number.`, choices(`${q} ${rem}/${d}`, [`${q + 1} ${rem}/${d}`, `${q} ${d - rem}/${d}`, `${rem} ${q}/${d}`]), 0, `${n} ÷ ${d} = ${q} R${rem}, so ${n}/${d} = ${q} ${rem}/${d}.`];
+      return [`Write ${q} ${rem}/${d} as an improper fraction.`, choices(`${n}/${d}`, [`${q + rem}/${d}`, `${q * d}/${d}`, `${n + d}/${d}`]), 0, `${q} × ${d} + ${rem} = ${n}, so ${q} ${rem}/${d} = ${n}/${d}.`];
+    },
+    fracDecomp3() {
+      const d = pick([3, 4, 5, 6, 8, 10]), n = r(3, d), a = r(1, n - 1), b = n - a;
+      if (Math.random() < 0.5) return [`${n}/${d} = ${a}/${d} + ?`, choices(`${b}/${d}`, [`${b + 1}/${d}`, `${n}/${d}`, `${b}/${d * 2}`]), 0, `${n} − ${a} = ${b}, so the missing piece is ${b}/${d}.`];
+      return [`Which is a way to decompose ${n}/${d}?`, choices(`${a}/${d} + ${b}/${d}`, [`${a}/${d} + ${b + 1}/${d}`, `${a}/${d} + ${Math.max(1, b - 1)}/${d}`, `${a + b}/${d * 2}`]), 0, `${a}/${d} + ${b}/${d} = ${n}/${d}.`];
+    },
     // ----- Grade 7 ratios -----
     ratioSimplify7() {
       const a = r(2, 9), b = r(2, 9), k = r(2, 9);
