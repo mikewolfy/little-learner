@@ -389,6 +389,19 @@
       const w = pick(SHORT), rest = some(LONG, 3, []);
       return [`Which word does NOT belong with the others? ${[w, ...rest].sort(() => Math.random() - 0.5).join(", ")}`, [w, ...rest], 0, `${w} has short oo. The others have long oo.`];
     },
+    o3() {
+      // Short o (hop) vs. long o (hope).
+      const SH = ["hop", "pot", "mop", "dog", "fox", "box", "lock", "clock", "rock", "frog", "log", "stop", "shop", "block", "sock", "hot", "spot", "plot", "knot", "drop", "top", "job"];
+      const LG = ["home", "nose", "rope", "stone", "bone", "boat", "coat", "road", "soap", "toast", "snow", "grow", "slow", "bowl", "toe", "hope", "note", "robe", "rode", "code", "slope", "float"];
+      const PAIRS = [["hop", "hope"], ["not", "note"], ["rob", "robe"], ["rod", "rode"], ["cod", "code"], ["slop", "slope"]];
+      const some = (arr, n) => arr.slice().sort(() => Math.random() - 0.5).slice(0, n);
+      const t = r(0, 3);
+      if (t === 0) { const w = pick(SH); return [`Does '${w}' have the short o sound (hot) or the long o sound (hope)?`, choices("short o, like hot", ["long o, like hope"]), 0, `${w} has the short o sound.`]; }
+      if (t === 1) { const w = pick(LG); return [`Does '${w}' have the short o sound (hot) or the long o sound (hope)?`, choices("long o, like hope", ["short o, like hot"]), 0, `${w} has the long o sound.`]; }
+      if (t === 2) { const [a, b] = pick(PAIRS); return [`Add a silent e to '${a}'. Which word do you make?`, choices(b, [a + a[a.length - 1], a + "ee", a.slice(0, -1) + "oa" + a.slice(-1)]), 0, `Silent e makes the o say its name: ${a} → ${b}.`]; }
+      const w = pick(SH), rest = some(LG, 3);
+      return [`Which word does NOT belong with the others? ${[w, ...rest].sort(() => Math.random() - 0.5).join(", ")}`, [w, ...rest], 0, `${w} has short o. The others have long o.`];
+    },
     // ----- Grade 7 ratios -----
     ratioSimplify7() {
       const a = r(2, 9), b = r(2, 9), k = r(2, 9);

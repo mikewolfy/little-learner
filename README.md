@@ -134,3 +134,7 @@ Lessons live in `data/lessons-econ.js` and `data/lessons-cs.js` and attach to a 
 ### Grade 3 OO sounds
 
 `data/grade3-oo.js` adds three Phonics sections to Grade 3 Reading Unit 1 (Long OO as in moon, Short OO as in book, and Sorting the Two OO Sounds) plus an "OO Sounds Test" mix; the OO units are also added to the Spelling and Focus rounds. The `oo3` generator is in `js/generators.js` and bonus banks are in `data/bonus-g3-oo.js`.
+
+### Grade 3 Short O / Long O
+
+`data/grade3-o.js` adds a "Short O and Long O (hop or hope?)" section to Grade 3 Phonics, with the `o3` generator in `js/generators.js` and bonus banks in `data/bonus-g3-o.js`. It is also included in the Spelling and Focus rounds.
