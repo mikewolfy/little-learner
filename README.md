@@ -130,3 +130,7 @@ Lessons live in `data/lessons-econ.js` and `data/lessons-cs.js` and attach to a 
 ### Grade 5 Data Lab
 
 `data/grade5-data-lab.js` adds four Grade 5 math units after "Data & Statistics": mean as fair share and balance point, median/mode/range, stem-and-leaf and line plots (with True/False/Can't Tell reasoning), and choosing the best measure of center, plus a 20-question Data Lab Test mix. Generators are in `js/generators.js`; bonus banks in `data/bonus-g5-data.js`.
+
+### Grade 3 OO sounds
+
+`data/grade3-oo.js` adds three Phonics sections to Grade 3 Reading Unit 1 (Long OO as in moon, Short OO as in book, and Sorting the Two OO Sounds) plus an "OO Sounds Test" mix; the OO units are also added to the Spelling and Focus rounds. The `oo3` generator is in `js/generators.js` and bonus banks are in `data/bonus-g3-oo.js`.

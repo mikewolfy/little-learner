@@ -374,6 +374,21 @@
       const sum = vals.reduce((x, y) => x + y, 0), mean2 = (sum + big) / 5;
       return [`The data ${vals.join(", ")} gets a new value of ${big}. Which description is correct?`, choices("The mean rises a lot; the median changes only a little", ["The median rises a lot; the mean changes only a little", "Both change by the same amount", "Neither changes"]), 0, `The mean goes from ${dec(sum / 4, 2)} to ${dec(mean2, 2)}, but the median goes from ${dec(a + 1.5, 1)} to ${a + 2}.`];
     },
+    oo3() {
+      // The two OO sounds: long oo (moon) and short oo (book).
+      const LONG = ["moon", "spoon", "pool", "cool", "zoo", "tooth", "school", "food", "boot", "balloon", "noon", "stool", "tool", "hoop", "scoop", "goose", "igloo", "mood", "shoot", "cartoon", "raccoon", "bamboo", "smooth", "spooky"];
+      const SHORT = ["book", "look", "cook", "took", "hook", "shook", "good", "wood", "hood", "stood", "foot", "wool", "brook", "notebook", "football", "cookie"];
+      const OTHER = ["cat", "boat", "bed", "ship", "road", "kite"];
+      const some = (arr, n, ex) => { const a = arr.filter((x) => !ex.includes(x)).sort(() => Math.random() - 0.5); return a.slice(0, n); };
+      const L = "long oo, like moon", S = "short oo, like book";
+      const t = r(0, 4);
+      if (t === 0) { const w = pick(LONG); return [`Does the word '${w}' have long oo (moon) or short oo (book)?`, choices(L, [S]), 0, `${w} has the long oo sound, like moon.`]; }
+      if (t === 1) { const w = pick(SHORT); return [`Does the word '${w}' have long oo (moon) or short oo (book)?`, choices(S, [L]), 0, `${w} has the short oo sound, like book.`]; }
+      if (t === 2) { const w = pick(LONG), ref = pick(LONG.filter((x) => x !== w)); return [`Which word has the SAME oo sound as '${ref}'?`, [w, ...some(SHORT, 2, []), ...some(OTHER, 1, [])], 0, `${w} has long oo, like ${ref}. The other choices have short oo or a different vowel sound.`]; }
+      if (t === 3) { const w = pick(SHORT), ref = pick(SHORT.filter((x) => x !== w)); return [`Which word has the SAME oo sound as '${ref}'?`, [w, ...some(LONG, 2, []), ...some(OTHER, 1, [])], 0, `${w} has short oo, like ${ref}. The other choices have long oo or a different vowel sound.`]; }
+      const w = pick(SHORT), rest = some(LONG, 3, []);
+      return [`Which word does NOT belong with the others? ${[w, ...rest].sort(() => Math.random() - 0.5).join(", ")}`, [w, ...rest], 0, `${w} has short oo. The others have long oo.`];
+    },
     // ----- Grade 7 ratios -----
     ratioSimplify7() {
       const a = r(2, 9), b = r(2, 9), k = r(2, 9);
