@@ -402,6 +402,27 @@
       const w = pick(SH), rest = some(LG, 3);
       return [`Which word does NOT belong with the others? ${[w, ...rest].sort(() => Math.random() - 0.5).join(", ")}`, [w, ...rest], 0, `${w} has short o. The others have long o.`];
     },
+    ingEd3() {
+      const bank = [
+        ["bake", "baking", "baked", "e"], ["hope", "hoping", "hoped", "e"], ["smile", "smiling", "smiled", "e"], ["use", "using", "used", "e"], ["race", "racing", "raced", "e"], ["love", "loving", "loved", "e"], ["dance", "dancing", "danced", "e"],
+        ["hop", "hopping", "hopped", "d"], ["stop", "stopping", "stopped", "d"], ["plan", "planning", "planned", "d"], ["clap", "clapping", "clapped", "d"], ["grab", "grabbing", "grabbed", "d"], ["skip", "skipping", "skipped", "d"], ["drip", "dripping", "dripped", "d"], ["nod", "nodding", "nodded", "d"],
+        ["jump", "jumping", "jumped", "j"], ["help", "helping", "helped", "j"], ["walk", "walking", "walked", "j"], ["play", "playing", "played", "j"], ["snow", "snowing", "snowed", "j"], ["fix", "fixing", "fixed", "j"], ["rain", "raining", "rained", "j"],
+        ["carry", "carrying", "carried", "y"], ["cry", "crying", "cried", "y"], ["try", "trying", "tried", "y"], ["hurry", "hurrying", "hurried", "y"], ["marry", "marrying", "married", "y"],
+      ];
+      const [base, ing, ed, kind] = pick(bank);
+      const useIng = kind === "y" ? Math.random() < 0.3 : Math.random() < 0.5;
+      const right = useIng ? ing : ed, suf = useIng ? "ing" : "ed";
+      const bad1 = useIng ? (kind === "e" ? base + "ing" : kind === "d" ? base + "ing" : base + "ing") : (kind === "y" ? base + "ed" : kind === "d" ? base + "ed" : base + "ed");
+      const bad2 = kind === "d" ? (useIng ? base + base[base.length - 1] + base[base.length - 1] + "ing" : base + base[base.length - 1] + base[base.length - 1] + "ed") : (kind === "y" ? (useIng ? base.slice(0, -1) + "ing" : base.slice(0, -1) + "ed") : (useIng ? base + "eing" : base + "d"));
+      const why = { e: "Drop the silent e, then add the ending.", d: "Double the last consonant (1 syllable, 1 short vowel, 1 consonant).", j: "Just add the ending.", y: useIng ? "Keep the y when adding -ing." : "Change y to i before -ed." }[kind];
+      return [`Add -${suf} to '${base}'.`, choices(right, [bad1, bad2, base + suf + "e"]), 0, `${base} → ${right}. ${why}`];
+    },
+    abstract3() {
+      const A = ["kindness", "courage", "freedom", "love", "honesty", "bravery", "friendship", "happiness", "hope", "trust", "excitement", "sadness", "peace", "teamwork", "pride", "fear"];
+      const C = ["table", "dog", "apple", "teacher", "river", "pencil", "school", "bicycle", "cookie", "mountain", "window", "shoe"];
+      if (Math.random() < 0.5) { const w = pick(A); return ["Which word is an ABSTRACT noun?", [w, ...C.slice().sort(() => Math.random() - 0.5).slice(0, 2)], 0, `${w} names an idea or feeling you can't touch.`]; }
+      const w = pick(C); return ["Which word is a CONCRETE noun?", [w, ...A.slice().sort(() => Math.random() - 0.5).slice(0, 2)], 0, `You can see and touch a ${w}.`];
+    },
     // ----- Grade 7 ratios -----
     ratioSimplify7() {
       const a = r(2, 9), b = r(2, 9), k = r(2, 9);

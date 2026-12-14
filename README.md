@@ -138,3 +138,7 @@ Lessons live in `data/lessons-econ.js` and `data/lessons-cs.js` and attach to a 
 ### Grade 3 Short O / Long O
 
 `data/grade3-o.js` adds a "Short O and Long O (hop or hope?)" section to Grade 3 Phonics, with the `o3` generator in `js/generators.js` and bonus banks in `data/bonus-g3-o.js`. It is also included in the Spelling and Focus rounds.
+
+### Grade 3 endings and abstract nouns
+
+`data/grade3-endings.js` adds "Adding -ing and -ed" and "Abstract Nouns" sections to Grade 3 Reading Unit 1, plus a "This Week" mix (oo sounds, -ing/-ed, abstract nouns). Generators `ingEd3` and `abstract3` are in `js/generators.js`; bonus banks are in `data/bonus-g3-endings.js`.
